@@ -3,6 +3,27 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
     trailingSlash: true,
 
+    async rewrites() {
+        return [
+            {
+                source: "/landing-pages/",
+                destination: "/landing-pages/index.html",
+            },
+            {
+                source: "/landing-pages/hvac-installation/",
+                destination: "/landing-pages/hvac-installation/index.html",
+            },
+            {
+                source: "/landing-pages/hvac-maintenance/",
+                destination: "/landing-pages/hvac-maintenance/index.html",
+            },
+            {
+                source: "/landing-pages/hvac-repair/",
+                destination: "/landing-pages/hvac-repair/index.html",
+            },
+        ];
+    },
+
     async redirects() {
         return [
             {

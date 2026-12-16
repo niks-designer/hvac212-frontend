@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Request received — 212 HVAC®</title>
+        <meta
+            name="description"
+            content="Thanks — your callback request has reached the 212 HVAC dispatch team."
+        />
+        <meta name="robots" content="noindex,nofollow" />
+        <meta property="og:title" content="Request received — 212 HVAC®" />
+        <link
+            rel="icon"
+            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23070F1D'/%3E%3Ctext x='16' y='22' font-family='Helvetica,Arial' font-size='14' font-weight='700' fill='%2300BFFF' text-anchor='middle'%3E212%3C/text%3E%3C/svg%3E"
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap"
+            rel="stylesheet"
+        />
+
+        <!-- ============================================================
+     CONVERSION TRACKING SLOT — paste the GA4 / Google Ads conversion
+     and Meta Pixel "Lead" snippets here. This URL is the conversion page.
+     ============================================================ -->
+
+        <style>
+            /* Metric-matched Arial fallback so swapping in Roboto never reflows text (CLS). */
+            @font-face {
+                font-family: "Roboto Fallback";
+                src: local("Arial");
+                ascent-override: 92.7%;
+                descent-override: 24.4%;
+                line-gap-override: 0%;
+                size-adjust: 100.1%;
+            }
+            :root {
+                --navy: #070f1d;
+                --navy-3: #172237;
+                --sky: #00bfff;
+                --teal: #0097a7;
+                --amber: #fcb116;
+                --amber-d: #e09c06;
+                --muted: #96aac3;
+                --line: rgba(0, 191, 255, 0.22);
+                --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            }
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                min-height: 100vh;
+                background: var(--navy);
+                color: #fff;
+                font-family:
+                    Roboto,
+                    "Roboto Fallback",
+                    -apple-system,
+                    "Helvetica Neue",
+                    Arial,
+                    sans-serif;
+                font-size: 17px;
+                line-height: 1.6;
+                display: flex;
+                flex-direction: column;
+                position: relative;
+                isolation: isolate;
+            }
+            /* ambient light + grain, matching the landing page */
+            body::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+                z-index: -1;
+                pointer-events: none;
+                background:
+                    radial-gradient(
+                        70% 50% at 18% 0%,
+                        rgba(0, 191, 255, 0.16),
+                        transparent 62%
+                    ),
+                    radial-gradient(
+                        80% 60% at 90% 100%,
+                        rgba(0, 151, 167, 0.14),
+                        transparent 66%
+                    );
+            }
+            body::after {
+                content: "";
+                position: fixed;
+                inset: 0;
+                z-index: 1;
+                pointer-events: none;
+                opacity: 0.5;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+            }
+            header,
+            main,
+            footer {
+                position: relative;
+                z-index: 2;
+            }
+            img {
+                max-width: 100%;
+                display: block;
+            }
+            h1,
+            h2 {
+                line-height: 1.14;
+                margin: 0;
+                font-weight: 900;
+                letter-spacing: -0.02em;
+            }
+            p {
+                margin: 0 0 1em;
+            }
+            .wrap {
+                width: 100%;
+                max-width: 720px;
+                margin: 0 auto;
+                padding: 0 clamp(22px, 5vw, 28px);
+            }
+            header {
+                border-bottom: 1px solid var(--line);
+                padding: 16px 0;
+            }
+            @media (max-width: 860px) {
+                header .wrap {
+                    display: flex;
+                    justify-content: center;
+                }
+            }
+            main {
+                flex: 1 0 auto;
+                padding: clamp(34px, 7vw, 64px) 0;
+            }
+            :focus-visible {
+                outline: 3px solid var(--amber);
+                outline-offset: 3px;
+                border-radius: 4px;
+            }
+
+            .check {
+                width: 66px;
+                height: 66px;
+                border-radius: 50%;
+                background: rgba(34, 197, 94, 0.15);
+                border: 2px solid #22c55e;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 22px;
+                box-shadow:
+                    0 0 0 10px rgba(34, 197, 94, 0.07),
+                    0 14px 34px rgba(34, 197, 94, 0.2);
+                animation: pop 0.5s var(--ease-out) both;
+            }
+            @keyframes pop {
+                from {
+                    opacity: 0;
+                    transform: scale(0.82);
+                }
+                to {
+                    opacity: 1;
+                    transform: none;
+                }
+            }
+            h1 {
+                font-size: clamp(29px, 5.4vw, 42px);
+                margin-bottom: 14px;
+            }
+            .lead {
+                font-size: clamp(17px, 2.2vw, 20px);
+                color: #d4deec;
+                margin-bottom: 28px;
+            }
+            .lead b {
+                color: #fff;
+            }
+
+            .next {
+                background: linear-gradient(
+                    165deg,
+                    #1b2941 0%,
+                    var(--navy-3) 58%,
+                    #141e31 100%
+                );
+                border: 1px solid var(--line);
+                border-radius: 14px;
+                padding: clamp(20px, 3vw, 26px);
+                margin-bottom: 26px;
+                box-shadow:
+                    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+                    0 16px 40px rgba(0, 0, 0, 0.3);
+            }
+            .next h2 {
+                font-size: 20px;
+                margin-bottom: 14px;
+            }
+            .next ol {
+                margin: 0;
+                padding-left: 22px;
+                display: grid;
+                gap: 10px;
+                font-size: 16.5px;
+                color: #d4deec;
+            }
+            .next ol b {
+                color: #fff;
+            }
+
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.55em;
+                min-height: 52px;
+                padding: 12px 24px;
+                border-radius: 10px;
+                border: 0;
+                font-family: inherit;
+                font-size: 19px;
+                line-height: 1.3;
+                font-weight: 900;
+                text-decoration: none;
+                cursor: pointer;
+            }
+            .btn {
+                transition:
+                    transform 0.22s var(--ease-out),
+                    box-shadow 0.22s var(--ease-out),
+                    background 0.22s ease,
+                    border-color 0.22s ease;
+            }
+            .btn-call {
+                background: linear-gradient(
+                    180deg,
+                    #ffc83f 0%,
+                    var(--amber) 52%,
+                    #f0a608 100%
+                );
+                color: var(--navy);
+                box-shadow:
+                    0 6px 0 var(--amber-d),
+                    0 12px 24px rgba(252, 177, 22, 0.3);
+            }
+            .btn-call:hover {
+                background: linear-gradient(
+                    180deg,
+                    #ffd468 0%,
+                    #ffbe33 52%,
+                    #f7af13 100%
+                );
+                transform: translateY(-2px);
+                box-shadow:
+                    0 8px 0 var(--amber-d),
+                    0 18px 34px rgba(252, 177, 22, 0.4);
+            }
+            .btn-call:active {
+                transform: translateY(3px);
+                box-shadow: 0 3px 0 var(--amber-d);
+            }
+            .btn-ghost:hover {
+                transform: translateY(-2px);
+            }
+            .btn-ghost {
+                background: transparent;
+                color: #fff;
+                border: 2px solid rgba(255, 255, 255, 0.4);
+                font-size: 18px;
+            }
+            .btn-ghost:hover {
+                border-color: var(--sky);
+            }
+            .cta-row {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                margin-bottom: 12px;
+            }
+            .fine {
+                font-size: 14.5px;
+                color: var(--muted);
+            }
+
+            .quote {
+                margin: 30px 0 0;
+                padding: 18px 20px;
+                background: rgba(0, 191, 255, 0.07);
+                border-left: 4px solid var(--sky);
+                border-radius: 0 12px 12px 0;
+                box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+            }
+            .quote blockquote {
+                margin: 0;
+                font-size: 16.5px;
+                line-height: 1.55;
+                color: #d4deec;
+            }
+            .quote cite {
+                display: block;
+                margin-top: 9px;
+                font-style: normal;
+                font-weight: 700;
+                font-size: 13.5px;
+                color: var(--muted);
+            }
+
+            footer {
+                border-top: 1px solid var(--line);
+                padding: 24px 0;
+                font-size: 13px;
+                color: #51607a;
+                line-height: 1.6;
+            }
+            footer a {
+                color: var(--muted);
+            }
+            @media (prefers-reduced-motion: reduce) {
+                * {
+                    animation: none !important;
+                    transition: none !important;
+                }
+                .check {
+                    opacity: 1 !important;
+                    transform: none !important;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="wrap">
+                <img
+                    src="https://nextjs212hvac.wpenginepowered.com/wp-content/uploads/2026/09/logo-new-white-big.png"
+                    alt="212 HVAC — Air of Confidence"
+                    width="140"
+                    height="35"
+                    style="height: 35px; width: auto"
+                />
+            </div>
+        </header>
+
+        <main>
+            <div class="wrap">
+                <div class="check" aria-hidden="true">
+                    <svg
+                        width="32"
+                        height="32"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#22C55E"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                </div>
+
+                <h1 id="hi">Got it — we're on it.</h1>
+                <p class="lead">
+                    Your request is with the
+                    <b>212 HVAC dispatch team in Brooklyn</b>. During business
+                    hours we call you back <b>within 10 minutes</b>. Outside
+                    hours, you'll hear from us first thing.
+                </p>
+
+                <h2 style="font-size: 21px; margin-bottom: 12px">
+                    Can't wait? Call us right now.
+                </h2>
+                <div class="cta-row">
+                    <a
+                        class="btn btn-call"
+                        href="tel:+19176335959"
+                        data-call="thankyou"
+                    >
+                        <svg
+                            width="22"
+                            height="22"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C11.3 21 3 12.7 3 2.5c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .7-.2 1l-2.3 2.2z"
+                            />
+                        </svg>
+                        Call 917-633-5959
+                    </a>
+                    <a
+                        class="btn btn-ghost"
+                        href="sms:+19176335959?&body=Hi%20212%20HVAC%20-%20I%20just%20requested%20a%20callback."
+                        data-text="thankyou"
+                        >Text us</a
+                    >
+                </div>
+                <p class="fine">
+                    24/7 emergency dispatch across Brooklyn and NYC. If it's an
+                    emergency — no heat in a cold snap, water leaking, burning
+                    smell — call rather than wait for us to ring back.
+                </p>
+
+                <div class="next">
+                    <h2>What happens next</h2>
+                    <ol>
+                        <li>
+                            <b>We call the number you gave us.</b> Save
+                            <b>917-633-5959</b> so you know it's us.
+                        </li>
+                        <li>
+                            <b>We confirm the symptom and your building type</b
+                            >, then book the soonest slot that works for you.
+                        </li>
+                        <li>
+                            <b>A licensed specialist arrives</b>, inspects the
+                            full system and gives you a written estimate before
+                            any repair begins. Diagnostic is $175 plus tax;
+                            installation quotes are free.
+                        </li>
+                    </ol>
+                </div>
+
+                <figure class="quote">
+                    <blockquote>
+                        “I called 212 at 2pm on a Saturday. By 5pm the same day
+                        they had the issue diagnosed and fixed. Don't make the
+                        same mistake I did — just call 212 first.”
+                    </blockquote>
+                    <cite>Adam W. · Google Reviews</cite>
+                </figure>
+            </div>
+        </main>
+
+        <footer>
+            <div class="wrap">
+                212 HVAC LLC · 300 Morgan Ave #P, Brooklyn, NY 11211 ·
+                917-633-5959 ·
+                <a href="mailto:info@212hvac.com">info@212hvac.com</a><br />
+                NYC Contractor License 2016528-DCA · Licensed &amp; insured · ©
+                2026 212 HVAC®. ·
+                <a
+                    href="https://www.212hvac.com/privacy-policy/"
+                    target="_blank"
+                    rel="noopener"
+                    >Privacy Policy</a
+                >
+            </div>
+        </footer>
+
+        <script>
+            (function () {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({ event: "lead_thank_you" });
+
+                // Personalise from sessionStorage — never from the URL (names must not reach analytics logs).
+                try {
+                    var n = sessionStorage.getItem("lead_first_name");
+                    if (n)
+                        document.getElementById("hi").textContent =
+                            "Got it, " + n + " — we're on it.";
+                } catch (e) {}
+
+                document.addEventListener(
+                    "click",
+                    function (e) {
+                        var a = e.target.closest
+                            ? e.target.closest(
+                                  'a[href^="tel:"],a[href^="sms:"]'
+                              )
+                            : null;
+                        if (!a) return;
+                        var isTel =
+                            a.getAttribute("href").indexOf("tel:") === 0;
+                        var ev = isTel ? "click_to_call" : "click_to_text";
+                        window.dataLayer.push({
+                            event: ev,
+                            location: "thank_you",
+                        });
+                        if (typeof window.gtag === "function")
+                            window.gtag("event", ev, { location: "thank_you" });
+                    },
+                    true
+                );
+            })();
+        </script>
+    </body>
+</html>
