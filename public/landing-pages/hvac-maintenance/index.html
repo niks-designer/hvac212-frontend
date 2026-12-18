@@ -2477,7 +2477,7 @@
            Leads must land on a phone, not only an inbox. -->
                         <form
                             id="leadForm"
-                            action="#REPLACE_WITH_YOUR_FORM_ENDPOINT"
+                            action="https://nextjs212hvac.wpenginepowered.com/wp-json/hvac/v1/landing-contact"
                             method="post"
                             novalidate
                         >
@@ -2571,7 +2571,7 @@
                                 <input
                                     type="hidden"
                                     name="landing_page"
-                                    value="hvac-maintenance"
+                                    value="HVAC Maintenance"
                                 />
                                 <input
                                     type="hidden"
@@ -3504,7 +3504,7 @@
                         </p>
                         <form
                             id="leadForm2"
-                            action="#REPLACE_WITH_YOUR_FORM_ENDPOINT"
+                            action="https://nextjs212hvac.wpenginepowered.com/wp-json/hvac/v1/landing-contact"
                             method="post"
                             novalidate
                         >
@@ -3595,7 +3595,7 @@
                                 <input
                                     type="hidden"
                                     name="landing_page"
-                                    value="hvac-maintenance"
+                                    value="HVAC Maintenance"
                                 />
                                 <input
                                     type="hidden"
@@ -3874,12 +3874,10 @@
                             !form.querySelector('.chip[aria-pressed="true"]')
                         )
                             chip.click();
-                        document
-                            .getElementById("quote")
-                            .scrollIntoView({
-                                behavior: "smooth",
-                                block: "start",
-                            });
+                        document.getElementById("quote").scrollIntoView({
+                            behavior: "smooth",
+                            block: "start",
+                        });
                         var n = document.getElementById("f-name");
                         if (n)
                             setTimeout(function () {
@@ -3889,12 +3887,59 @@
                 }
 
                 /* ---- forms ---- */
+                var THANK_YOU_URL = "../thank-you/";
                 var started = false;
+
+                // spinner styles live here so the loader works on every landing page
+                var spinCss = document.createElement("style");
+                spinCss.textContent =
+                    ".hvac-spinner{display:inline-block;width:1.4em;height:1.4em;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:hvac-spin .7s linear infinite!important}" +
+                    "@keyframes hvac-spin{to{transform:rotate(360deg)}}";
+                document.head.appendChild(spinCss);
+
                 function wire(formId, prefix) {
                     var form = document.getElementById(formId);
                     if (!form) return;
+
+                    var ep = prefix === "f-" ? "e-" : "e2-";
                     var loadedAt = Date.now();
-                    var svcInput = document.getElementById(prefix + "service");
+                    var sending = false;
+                    var get = function (key) {
+                        return document.getElementById(prefix + key);
+                    };
+                    var svcInput = get("service");
+                    var button = form.querySelector('button[type="submit"]');
+                    var buttonHTML = button.innerHTML;
+
+                    var errorBox = document.createElement("p");
+                    errorBox.className = "err";
+                    errorBox.setAttribute("role", "alert");
+                    button.insertAdjacentElement("afterend", errorBox);
+
+                    function setLoading(on) {
+                        sending = on;
+                        form.setAttribute("aria-busy", on ? "true" : "false");
+                        button.disabled = on;
+                        button.setAttribute(
+                            "aria-label",
+                            on ? "Sending your request" : "Call Me Back"
+                        );
+                        button.innerHTML = on
+                            ? '<span class="hvac-spinner" aria-hidden="true"></span>'
+                            : buttonHTML;
+                    }
+
+                    function check(key, valid) {
+                        var field = get(key);
+                        document
+                            .getElementById(ep + key)
+                            .classList.toggle("on", !valid);
+                        field.setAttribute(
+                            "aria-invalid",
+                            valid ? "false" : "true"
+                        );
+                        return valid;
+                    }
 
                     form.addEventListener("focusin", function () {
                         if (started) return;
@@ -3903,119 +3948,127 @@
                     });
 
                     var chips = form.querySelectorAll(".chip");
-                    for (var i = 0; i < chips.length; i++) {
-                        chips[i].addEventListener("click", function () {
-                            for (var j = 0; j < chips.length; j++)
-                                chips[j].setAttribute("aria-pressed", "false");
-                            this.setAttribute("aria-pressed", "true");
-                            svcInput.value = this.getAttribute("data-svc");
-                            var err = document.getElementById(
-                                (prefix === "f-" ? "e-" : "e2-") + "svc"
-                            );
-                            if (err) err.classList.remove("on");
+                    chips.forEach(function (chip) {
+                        chip.addEventListener("click", function () {
+                            chips.forEach(function (c) {
+                                c.setAttribute("aria-pressed", "false");
+                            });
+                            chip.setAttribute("aria-pressed", "true");
+                            svcInput.value = chip.getAttribute("data-svc");
+                            document
+                                .getElementById(ep + "svc")
+                                .classList.remove("on");
                         });
-                    }
-
-                    function show(id, on, field) {
-                        var el = document.getElementById(id);
-                        if (el) el.classList.toggle("on", on);
-                        if (field)
-                            field.setAttribute(
-                                "aria-invalid",
-                                on ? "true" : "false"
-                            );
-                    }
+                    });
 
                     form.addEventListener("submit", function (e) {
                         e.preventDefault();
-                        var ep = prefix === "f-" ? "e-" : "e2-";
-                        var name = document.getElementById(prefix + "name");
-                        var phone = document.getElementById(prefix + "phone");
-                        var ok = true;
+                        if (sending) return;
+                        errorBox.classList.remove("on");
 
-                        if (!name.value.trim()) {
-                            show(ep + "name", true, name);
-                            ok = false;
-                        } else show(ep + "name", false, name);
+                        var name = get("name").value.trim();
+                        var email = get("email").value.trim();
+                        var phone = get("phone").value.replace(/\D/g, "");
+                        if (phone.length === 11 && phone.charAt(0) === "1")
+                            phone = phone.slice(1);
 
-                        var digits = (phone.value || "").replace(/\D/g, "");
-                        if (digits.length < 10) {
-                            show(ep + "phone", true, phone);
-                            ok = false;
-                        } else show(ep + "phone", false, phone);
+                        var okName = check("name", name !== "");
+                        var okPhone = check("phone", phone.length === 10);
+                        var okEmail = check(
+                            "email",
+                            /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)
+                        );
+                        var okSvc = svcInput.value !== "";
+                        document
+                            .getElementById(ep + "svc")
+                            .classList.toggle("on", !okSvc);
 
-                        var email = document.getElementById(prefix + "email");
-                        if (email) {
-                            var ev = email.value.trim();
-                            if (
-                                !ev ||
-                                !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ev)
-                            ) {
-                                show(ep + "email", true, email);
-                                ok = false;
-                            } else show(ep + "email", false, email);
-                        }
-
-                        if (!svcInput.value) {
-                            show(ep + "svc", true);
-                            ok = false;
-                        } else show(ep + "svc", false);
-
-                        if (!ok) {
+                        if (!(okName && okPhone && okEmail && okSvc)) {
                             var first =
                                 form.querySelector('[aria-invalid="true"]') ||
-                                form.querySelector(".err.on");
-                            if (first && first.focus) first.focus();
+                                chips[0];
+                            first.focus();
                             return;
                         }
 
-                        // spam checks run AFTER validation so real people always see their errors
-                        var hp = document.getElementById(prefix + "website");
-                        if (hp && hp.value) {
-                            return;
-                        } // bot: drop silently
-                        var fast = document.getElementById(prefix + "fast");
-                        if (fast)
-                            fast.value =
-                                Date.now() - loadedAt < 2500 ? "yes" : "";
+                        // FormData must be built before the button state changes
+                        var data = new FormData();
+                        data.append("name", name);
+                        data.append("email", email);
+                        data.append("phone", phone);
+                        data.append("services[]", svcInput.value);
+                        data.append("system", get("system").value);
+                        data.append(
+                            "landing_page",
+                            form.querySelector('[name="landing_page"]').value
+                        );
+                        data.append(
+                            "suspect_fast",
+                            Date.now() - loadedAt < 2500 ? "yes" : ""
+                        );
 
-                        dl("lead_form_submit", {
-                            form: formId,
-                            service: svcInput.value,
-                            system:
-                                (
-                                    document.getElementById(
-                                        prefix + "system"
-                                    ) || {}
-                                ).value || "",
-                        });
+                        setLoading(true);
+                        var controller = new AbortController();
+                        var timer = setTimeout(function () {
+                            controller.abort();
+                        }, 20000);
 
-                        try {
-                            sessionStorage.setItem(
-                                "lead_first_name",
-                                name.value.trim().split(" ")[0]
-                            );
-                        } catch (err) {}
-
-                        var action = form.getAttribute("action") || "";
-                        if (action.indexOf("#REPLACE") === 0) {
-                            // No endpoint connected yet — go straight to the thank-you page so the flow is testable.
-                            window.location.href = "../thank-you.html";
-                            return;
-                        }
-                        fetch(action, {
+                        fetch(form.getAttribute("action"), {
                             method: "POST",
-                            body: new FormData(form),
+                            body: data,
                             headers: { Accept: "application/json" },
+                            signal: controller.signal,
                         })
-                            .then(function () {
-                                window.location.href = "../thank-you.html";
+                            .then(function (response) {
+                                return response.json().then(function (result) {
+                                    if (!response.ok || !result.success) {
+                                        var list = Object.values(
+                                            result.errors || {}
+                                        ).filter(Boolean);
+                                        var error = new Error(
+                                            list.join(" ") ||
+                                                result.message ||
+                                                "Unable to submit your request."
+                                        );
+                                        error.fromServer = true;
+                                        throw error;
+                                    }
+                                });
                             })
-                            .catch(function () {
-                                window.location.href = "../thank-you.html";
+                            .then(function () {
+                                clearTimeout(timer);
+                                try {
+                                    sessionStorage.setItem(
+                                        "lead_first_name",
+                                        name.split(" ")[0]
+                                    );
+                                } catch (e) {}
+                                dl("lead_form_submit", {
+                                    form: formId,
+                                    service: svcInput.value,
+                                    system: get("system").value,
+                                });
+                                // spinner stays on the button until the next page opens
+                                setTimeout(function () {
+                                    window.location.href = THANK_YOU_URL;
+                                }, 300);
+                            })
+                            .catch(function (err) {
+                                clearTimeout(timer);
+                                setLoading(false);
+                                errorBox.textContent = err.fromServer
+                                    ? err.message
+                                    : "We could not send your request. Please call 917-633-5959.";
+                                errorBox.classList.add("on");
                             });
                     });
+
+                    // reset the button if the visitor comes back with the Back button
+                    window.addEventListener("pageshow", function () {
+                        setLoading(false);
+                    });
                 }
+
                 wire("leadForm", "f-");
                 wire("leadForm2", "f2-");
 

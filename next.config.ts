@@ -21,6 +21,10 @@ const nextConfig: NextConfig = {
                 source: "/landing-pages/hvac-repair/",
                 destination: "/landing-pages/hvac-repair/index.html",
             },
+            {
+                source: "/landing-pages/thank-you/",
+                destination: "/landing-pages/thank-you.html",
+            },
         ];
     },
 
