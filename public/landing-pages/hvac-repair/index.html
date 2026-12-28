@@ -48,12 +48,37 @@
             rel="stylesheet"
         />
 
-        <!-- ============================================================
-     TRACKING SLOT — paste GA4 / Google Tag Manager / Meta Pixel here.
-     Also paste Microsoft Clarity here for heatmaps + session recordings.
-     The page already pushes: form_start, lead_form_submit, click_to_call,
-     click_to_text, system_select  →  window.dataLayer (and gtag if present).
-     ============================================================ -->
+        <!-- Google Tag Manager -->
+        <script>
+            (function (w, d, s, l, i) {
+                w[l] = w[l] || [];
+                w[l].push({
+                    "gtm.start": new Date().getTime(),
+                    event: "gtm.js",
+                });
+                var f = d.getElementsByTagName(s)[0],
+                    j = d.createElement(s),
+                    dl = l != "dataLayer" ? "&l=" + l : "";
+                j.async = true;
+                j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+                f.parentNode.insertBefore(j, f);
+            })(window, document, "script", "dataLayer", "GTM-T4B3GTR3");
+        </script>
+        <!-- End Google Tag Manager -->
+        <!-- Google tag (gtag.js) -->
+        <script
+            async
+            src="https://www.googletagmanager.com/gtag/js?id=G-ZZ45VGHDC2"
+        ></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+                dataLayer.push(arguments);
+            }
+            gtag("js", new Date());
+
+            gtag("config", "G-ZZ45VGHDC2");
+        </script>
 
         <!-- A/B HEADLINE TEST — OFF by default so every visitor sees the message-matched variant A.
      Variants B and C are written and ready: set ENABLED = true to start the split test.
@@ -4004,7 +4029,7 @@
                 }
 
                 /* ---- forms ---- */
-                var THANK_YOU_URL = "../thank-you/";
+                var THANK_YOU_URL = "/thank-you/";
                 var started = false;
 
                 // spinner styles live here so the loader works on every landing page
