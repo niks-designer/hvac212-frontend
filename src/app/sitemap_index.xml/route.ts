@@ -11,6 +11,7 @@ const STATIC_PATHS = [
     "/contact-us/",
     "/licensed-insured/",
     "/our-story/",
+    "/our-services/",
     "/payment-options/",
     "/privacy-policy/",
     "/the-212-warranty/",
