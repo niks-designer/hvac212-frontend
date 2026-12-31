@@ -77,6 +77,18 @@ async function getRedirects(): Promise<RedirectRule[]> {
     return cachedRules;
 }
 
+function isRscRequest(request: NextRequest): boolean {
+    const { headers, nextUrl } = request;
+
+    return (
+        headers.has("rsc") ||
+        headers.has("next-router-prefetch") ||
+        headers.has("next-router-state-tree") ||
+        headers.has("next-router-segment-prefetch") ||
+        nextUrl.searchParams.has("_rsc")
+    );
+}
+
 export async function proxy(request: NextRequest) {
     const pathname = request.nextUrl.pathname;
 
@@ -85,7 +97,18 @@ export async function proxy(request: NextRequest) {
     const redirect = redirects.find((item) => item.source === pathname);
 
     if (!redirect) {
-        return NextResponse.next();
+        const response = NextResponse.next();
+
+        // The CDN in front of this app ignores query strings and the Vary
+        // header, so Next.js data requests (client navigation / prefetch:
+        // "?_rsc=" + "RSC: 1" header) would be stored under the normal page
+        // URL and later served to visitors instead of the HTML page. Keep
+        // those requests out of the shared cache. Normal HTML stays cached.
+        if (isRscRequest(request)) {
+            response.headers.set("Cache-Control", "private, no-store, max-age=0");
+        }
+
+        return response;
     }
 
     const destination = new URL(redirect.destination, request.url);
