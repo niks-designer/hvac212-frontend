@@ -20,7 +20,7 @@ export default async function OurServicesPage() {
                     sectionClassNames={{
                         our_approach: "py-10 lg:py-16",
                         section_heading:
-                            "py-8 border-t border-white/10 first:border-t-0",
+                            "py-10 border-t border-white/10 first:border-t-0",
                     }}
                 />
             ) : (
