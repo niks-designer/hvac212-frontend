@@ -1,5 +1,3 @@
-export const dynamic = "force-dynamic";
-
 import { FlexibleContentRenderer } from "@/components/FlexibleContentRenderer";
 import { getPageContentBySlug } from "@/lib/wordpress";
 import { generatePageMetadata } from "@/lib/seo";

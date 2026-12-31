@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
 
+import {
+    WP_REVALIDATE_SECONDS,
+    WpHttpError,
+    fetchWithRetry,
+    getCacheTags,
+} from "./wpCache";
 const SITE_URL = "https://www.212hvac.com";
 
 const SITE_NAME = "212 HVAC";
@@ -57,12 +63,12 @@ function getApiUrl(path: string): string {
 }
 
 async function wpGet<T>(path: string): Promise<T> {
-    const response = await fetch(getApiUrl(path), {
-        cache: "no-store",
+    const response = await fetchWithRetry(getApiUrl(path), {
+        next: { revalidate: WP_REVALIDATE_SECONDS, tags: getCacheTags(path) },
     });
 
     if (!response.ok) {
-        throw new Error(`Failed to fetch ${path}: ${response.statusText}`);
+        throw new WpHttpError(path, response.status, response.statusText);
     }
 
     return response.json();
@@ -275,6 +281,12 @@ export async function getPageSEO(slug: string): Promise<Metadata> {
 
         return buildMetadata(page, slug);
     } catch (error) {
+        // Fallback metadata is only for a genuine 404. Other failures are
+        // rethrown so they are never cached as the page's SEO tags.
+        if (!(error instanceof WpHttpError && error.status === 404)) {
+            throw error;
+        }
+
         console.error("Error fetching SEO metadata:", error);
 
         return {

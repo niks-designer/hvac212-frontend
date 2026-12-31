@@ -5,6 +5,12 @@
  */
 
 import type { Metadata } from "next";
+import {
+    WP_REVALIDATE_SECONDS,
+    WpHttpError,
+    fetchWithRetry,
+    getCacheTags,
+} from "./wpCache";
 
 const API_URL = process.env.NEXT_PUBLIC_WORDPRESS_API_URL;
 
@@ -28,15 +34,16 @@ export function getApiUrl(path: string): string {
 }
 
 async function wpGet<T>(path: string, init?: RequestInit): Promise<T> {
-    const response = await fetch(getApiUrl(path), {
-        cache: "no-store",
-        // No caching for WordPress API responses so header/footer reflect latest ACF and menu changes immediately.
-        // Change to `next: { revalidate: 60 }` in production when you need to enable ISR.
+    // Responses are cached (ISR). WordPress calls POST /api/revalidate with
+    // these tags when content changes; WP_REVALIDATE_SECONDS is only the
+    // safety net if a webhook is ever missed.
+    const response = await fetchWithRetry(getApiUrl(path), {
+        next: { revalidate: WP_REVALIDATE_SECONDS, tags: getCacheTags(path) },
         ...init,
     });
 
     if (!response.ok) {
-        throw new Error(`Failed to fetch ${path}: ${response.statusText}`);
+        throw new WpHttpError(path, response.status, response.statusText);
     }
 
     return response.json();
@@ -546,15 +553,12 @@ export async function getAllPages(): Promise<WordPressPageSummary[]> {
 export async function getPostBySlug(
     slug: string
 ): Promise<WordPressPost | null> {
-    try {
-        const posts = await wpGet<WordPressPost[]>(
-            `wp/v2/posts?slug=${slug}&_embed`
-        );
-        return posts.length > 0 ? posts[0] : null;
-    } catch (error) {
-        console.error("Error fetching post:", error);
-        return null;
-    }
+    // No try/catch on purpose: a WordPress outage must throw (not be cached as
+    // a 404 for this post). An unknown slug returns [] and gives null.
+    const posts = await wpGet<WordPressPost[]>(
+        `wp/v2/posts?slug=${slug}&_embed`
+    );
+    return posts.length > 0 ? posts[0] : null;
 }
 
 /**
@@ -566,8 +570,13 @@ export async function getPageBySlugWithACF(
     try {
         return await wpGet<WordPressPageWithACF>(`hvac/v1/page/${slug}`);
     } catch (error) {
-        console.error("Error fetching page:", error);
-        return null;
+        // Only a real 404 means "no such page". Any other failure is rethrown so
+        // a WordPress outage can never be cached as an empty page (ISR keeps
+        // serving the last good version instead).
+        if (error instanceof WpHttpError && error.status === 404) {
+            return null;
+        }
+        throw error;
     }
 }
 
@@ -590,14 +599,18 @@ export async function getPageContentBySlug(
 
 /**
  * Fetch site-level settings and menus from the custom HVAC site endpoint.
- * Uses no-store cache for immediate WordPress update visibility in development.
+ * Cached with ISR; refreshed on demand via /api/revalidate (tag "site").
  */
 export async function getSiteData(): Promise<SiteData | null> {
     try {
         return await wpGet<SiteData>("hvac/v1/site");
     } catch (error) {
-        console.error("Error fetching site data:", error);
-        return null;
+        // Rethrow (except 404) so a failed fetch is never cached as a site
+        // without header/footer data.
+        if (error instanceof WpHttpError && error.status === 404) {
+            return null;
+        }
+        throw error;
     }
 }
 

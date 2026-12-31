@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preconnect } from "react-dom";
 import { Roboto } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
@@ -9,7 +10,7 @@ import Footer from "@/components/layout/Footer";
 import CustomCodeInjector from "@/components/layout/CustomCodeInjector";
 import { decodeWordPressHtml, getSiteData, SiteData } from "@/lib/wordpress";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const roboto = Roboto({
     variable: "--font-roboto",
@@ -24,6 +25,18 @@ export default async function RootLayout({
 }: Readonly<{
     children: React.ReactNode;
 }>) {
+    // Warm the connection to the WordPress origin early (hero video, media and
+    // REST calls load from it). The video element itself is not changed.
+    try {
+        const wpOrigin = new URL(
+            process.env.NEXT_PUBLIC_WORDPRESS_API_URL ?? ""
+        ).origin;
+        preconnect(wpOrigin);
+        preconnect(wpOrigin, { crossOrigin: "anonymous" });
+    } catch {
+        // NEXT_PUBLIC_WORDPRESS_API_URL missing or invalid: skip preconnect.
+    }
+
     const siteData: SiteData | null = await getSiteData();
     const headCode = decodeWordPressHtml(siteData?.settings?.head_code);
     const bodyStartCode = decodeWordPressHtml(

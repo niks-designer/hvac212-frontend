@@ -102,7 +102,7 @@ function createSitemapXml(entries: SitemapEntry[]): string {
     );
 }
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export async function GET(): Promise<Response> {
     const [posts, pages] = await Promise.all([getAllPosts(), getAllPages()]);

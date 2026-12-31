@@ -1,5 +1,4 @@
-export const dynamic = "force-dynamic";
-
+import { Suspense } from "react";
 import BlogList from "@/components/blog/BlogList";
 import Image from "next/image";
 import { FlexibleContentRenderer } from "@/components/FlexibleContentRenderer";
@@ -27,7 +26,9 @@ export default async function BlogPage() {
             {flexibleContent.length > 0 && (
                 <FlexibleContentRenderer sections={flexibleContent} />
             )}
-            <BlogList />
+            <Suspense fallback={null}>
+                <BlogList />
+            </Suspense>
         </div>
     );
 }

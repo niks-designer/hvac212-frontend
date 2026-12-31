@@ -1,12 +1,15 @@
-export const dynamic = "force-dynamic";
-
 import { getPostBySlug, getPosts } from "@/lib/wordpress";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
+// Only the latest posts are built up front. Every other post is rendered on its
+// first visit and then cached (ISR), which keeps the build small and avoids
+// hammering WordPress with ~90 requests at deploy time.
+export const dynamicParams = true;
+
 export async function generateStaticParams() {
-    const posts = await getPosts(100);
+    const posts = await getPosts(12);
     return posts.map((post) => ({
         slug: post.slug,
     }));

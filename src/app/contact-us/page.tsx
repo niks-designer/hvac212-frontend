@@ -1,5 +1,3 @@
-export const dynamic = "force-dynamic";
-
 import { FlexibleContentRenderer } from "@/components/FlexibleContentRenderer";
 import ContactPageForm from "@/components/contactpopup/ContactPageForm";
 import { getPageContentBySlug, getSiteData } from "@/lib/wordpress";

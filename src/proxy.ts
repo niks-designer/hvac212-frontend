@@ -3,6 +3,12 @@ import { NextRequest, NextResponse } from "next/server";
 const REDIRECT_API =
     "https://nextjs212hvac.wpenginepowered.com/wp-json/hvac/v1/redirects";
 
+// Redirect rules change rarely. They are cached in memory per server instance
+// and refreshed in the background, so a request never waits on WordPress.
+// A changed redirect can take up to REDIRECT_TTL_MS to apply.
+const REDIRECT_TTL_MS = 5 * 60 * 1000;
+const REDIRECT_TIMEOUT_MS = 2500;
+
 interface RedirectRule {
     source: string;
     destination: string;
@@ -10,16 +16,21 @@ interface RedirectRule {
     regex: boolean;
 }
 
-async function getRedirects(): Promise<RedirectRule[]> {
+let cachedRules: RedirectRule[] | null = null;
+let cachedAt = 0;
+let inflight: Promise<void> | null = null;
+
+async function fetchRedirects(): Promise<RedirectRule[] | null> {
     try {
         const response = await fetch(REDIRECT_API, {
             cache: "no-store",
+            signal: AbortSignal.timeout(REDIRECT_TIMEOUT_MS),
         });
 
         if (!response.ok) {
             console.error("Redirect API error:", response.status);
 
-            return [];
+            return null;
         }
 
         const data = await response.json();
@@ -28,8 +39,42 @@ async function getRedirects(): Promise<RedirectRule[]> {
     } catch (error) {
         console.error("Redirect API fetch failed:", error);
 
-        return [];
+        return null;
     }
+}
+
+function refreshRedirects(): Promise<void> {
+    if (!inflight) {
+        inflight = fetchRedirects()
+            .then((rules) => {
+                // On failure keep serving the previous rules.
+                if (rules) {
+                    cachedRules = rules;
+                    cachedAt = Date.now();
+                }
+            })
+            .finally(() => {
+                inflight = null;
+            });
+    }
+
+    return inflight;
+}
+
+async function getRedirects(): Promise<RedirectRule[]> {
+    if (cachedRules === null) {
+        // First request on this instance: wait once.
+        await refreshRedirects();
+
+        return cachedRules ?? [];
+    }
+
+    if (Date.now() - cachedAt > REDIRECT_TTL_MS) {
+        // Stale: serve current rules immediately, refresh in the background.
+        void refreshRedirects();
+    }
+
+    return cachedRules;
 }
 
 export async function proxy(request: NextRequest) {

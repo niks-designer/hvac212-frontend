@@ -3,6 +3,14 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
     trailingSlash: true,
 
+    // Build gently: WP Engine rate-limits (429) when many pages fetch
+    // WordPress at once during "next build".
+    experimental: {
+        cpus: 2,
+        staticGenerationMaxConcurrency: 2,
+        staticGenerationRetryCount: 3,
+    },
+
     async rewrites() {
         return [
             {
