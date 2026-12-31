@@ -12,7 +12,7 @@ import { NextRequest, NextResponse } from "next/server";
  *
  * Env vars (WP Engine > Headless app > Variables, then rebuild):
  *   REVALIDATE_SECRET        required (the route refuses requests without it)
- *   WPE_PURGE_WEBHOOK_URL    optional: the app's "Purge cache" webhook, called
+ *   PURGE_WEBHOOK_URL        optional: the app's "Purge cache" webhook, called
  *                            after revalidation so the CDN copy is cleared too
  */
 
@@ -96,7 +96,7 @@ export async function POST(request: NextRequest) {
     }
 
     let edgePurge: "skipped" | "ok" | "failed" = "skipped";
-    const purgeUrl = process.env.WPE_PURGE_WEBHOOK_URL;
+    const purgeUrl = process.env.PURGE_WEBHOOK_URL;
 
     if (purgeUrl) {
         try {
